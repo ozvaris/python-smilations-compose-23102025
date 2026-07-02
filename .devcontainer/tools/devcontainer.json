@@ -55,6 +55,12 @@
       ]
     }
   },
+  "remoteEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "XAUTHORITY": "/tmp/.docker.xauth",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "unix:${localEnv:XDG_RUNTIME_DIR}/pulse/native"
+  },
   // "postCreateCommand": "npm install",
   // "containerEnv": {
   //   "NODE_ENV": "development",

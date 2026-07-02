@@ -15,12 +15,15 @@ services:
       # Zaman damgalarının doğru olduğu timezone
       - TZ=Europe/Istanbul
       - DISPLAY=${DISPLAY}
-      - PULSE_SERVER=unix:/run/user/1000/pulse/native
+      - XAUTHORITY=/tmp/.docker.xauth
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+      - PULSE_SERVER=unix:${XDG_RUNTIME_DIR}/pulse/native
       # - SDL_AUDIODRIVER: dummy
     volumes:
       - ./:/app:cached
       - /tmp/.X11-unix:/tmp/.X11-unix           # GUI erişimi için
-      - /run/user/1000/pulse:/run/user/1000/pulse
+      - ${HOME}/.Xauthority:/tmp/.docker.xauth:ro
+      - ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}
     user: "${UID}:${GID}"
     network_mode: host  # DISPLAY için gerekli (Linux'ta)
     devices:
