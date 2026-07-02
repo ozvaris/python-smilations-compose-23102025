@@ -1,11 +1,11 @@
 {
-  "name": "Fatih Abi AI Python",
+  "name": "Python Simulations Dev Container",
   "dockerComposeFile": [
     "../../docker-compose.yml"
   ],
   "service": "python-simulations-app",
   "shutdownAction": "none",
-  "workspaceFolder": "/app/files/sinuspi",
+  "workspaceFolder": "/app/files/",
   // "runServices": [
   //   "api-dev",
   //   "db"
